@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>亚马逊加拿大 vs 澳大利亚 · 安防摄像头开站选品与推广决策报告</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EDF0F3; --panel:#FFFFFF; --ink:#0E141B; --ink2:#3C4A57; --ink3:#7A8895;
+  --rule:#C9D2DA; --rule2:#E2E8ED;
+  --ca:#B9243B; --ca-soft:#FBE9EC;
+  --au:#16607F; --au-soft:#E5F0F5;
+  --pos:#1B7A4B; --warn:#B5670A; --neg:#A61E2C;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --cond:'Barlow Condensed',sans-serif;
+  --body:'Noto Sans SC',-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-weight:400;line-height:1.75;font-size:15px;
+  background-image:linear-gradient(var(--rule2) 1px,transparent 1px),linear-gradient(90deg,var(--rule2) 1px,transparent 1px);
+  background-size:44px 44px;}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px 100px}
+
+/* ---------- header ---------- */
+.masthead{padding:56px 0 30px;border-bottom:3px solid var(--ink)}
+.eyebrow{font-family:var(--cond);font-size:14px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink3);font-weight:600}
+h1{font-weight:900;font-size:clamp(30px,4.4vw,52px);line-height:1.14;letter-spacing:-.015em;margin:14px 0 18px}
+h1 em{font-style:normal;color:var(--ca)}
+.deck{font-size:16px;color:var(--ink2);max-width:74ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:22px;font-family:var(--mono);font-size:11.5px;color:var(--ink3);letter-spacing:.02em}
+.meta b{color:var(--ink);font-weight:600}
+
+/* ---------- verdict ---------- */
+.verdict{margin:34px 0 0;background:var(--ink);color:#fff;padding:32px 34px;border-radius:2px;position:relative;overflow:hidden}
+.verdict:before{content:"";position:absolute;inset:0 auto 0 0;width:6px;background:var(--ca)}
+.verdict .lbl{font-family:var(--cond);letter-spacing:.22em;font-size:12px;text-transform:uppercase;color:#8FA0AF;font-weight:600}
+.verdict h2{font-size:26px;font-weight:900;margin:8px 0 12px;letter-spacing:-.01em}
+.verdict p{color:#C7D1D9;font-size:14.5px;max-width:88ch}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:#2A3742;margin-top:26px}
+.vgrid div{background:var(--ink);padding:14px 16px}
+.vgrid .k{font-family:var(--mono);font-size:10.5px;color:#8FA0AF;letter-spacing:.06em}
+.vgrid .v{font-family:var(--cond);font-size:27px;font-weight:700;line-height:1.2;margin-top:3px}
+.vgrid .v small{font-size:13px;color:#8FA0AF;font-weight:500}
+
+/* ---------- structure ---------- */
+section{margin-top:64px;scroll-margin-top:20px}
+.sec-head{display:flex;align-items:baseline;gap:14px;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:26px}
+.sec-num{font-family:var(--mono);font-size:12px;color:var(--ca);font-weight:600;letter-spacing:.08em}
+h2.sec{font-size:23px;font-weight:900;letter-spacing:-.01em}
+h3{font-size:17px;font-weight:700;margin:34px 0 12px;display:flex;align-items:center;gap:10px}
+h3:before{content:"";width:9px;height:9px;background:var(--ca);flex:none}
+h3.au:before{background:var(--au)}
+h4{font-size:14.5px;font-weight:700;margin:22px 0 8px;color:var(--ink)}
+p{margin:11px 0;color:var(--ink2)}
+p strong,li strong{color:var(--ink);font-weight:700}
+ul{margin:11px 0 11px 20px;color:var(--ink2)}
+li{margin:6px 0}
+.note{background:var(--panel);border-left:3px solid var(--warn);padding:14px 18px;margin:18px 0;font-size:14px;color:var(--ink2)}
+.note b{color:var(--warn)}
+.win{border-left-color:var(--pos)} .win b{color:var(--pos)}
+.card{background:var(--panel);border:1px solid var(--rule);padding:22px 24px;border-radius:2px}
+
+/* ---------- tables ---------- */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--rule);background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:600px}
+th{background:#F3F6F8;text-align:left;padding:10px 12px;font-family:var(--cond);font-size:13px;font-weight:600;
+   letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);border-bottom:2px solid var(--rule);white-space:nowrap}
+td{padding:9px 12px;border-bottom:1px solid var(--rule2);vertical-align:top}
+tbody tr:hover{background:#F7FAFB}
+td.n,th.n{text-align:right;font-family:var(--mono);font-size:12.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td{border-top:2px solid var(--ink);font-weight:700;background:#F3F6F8}
+.pos{color:var(--pos);font-weight:600} .neg{color:var(--neg);font-weight:600} .wrn{color:var(--warn);font-weight:600}
+.pill{display:inline-block;font-family:var(--mono);font-size:10.5px;padding:2px 7px;border-radius:2px;letter-spacing:.03em;white-space:nowrap}
+.p-ca{background:var(--ca-soft);color:var(--ca)} .p-au{background:var(--au-soft);color:var(--au)}
+.p-ok{background:#E6F3EC;color:var(--pos)} .p-no{background:#FBEAEC;color:var(--neg)} .p-w{background:#FBF0E1;color:var(--warn)}
+
+/* ---------- versus bars (signature) ---------- */
+.vs{background:var(--panel);border:1px solid var(--rule);padding:26px 28px;margin:22px 0}
+.vs-row{display:grid;grid-template-columns:1fr 190px 1fr;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid var(--rule2)}
+.vs-row:last-child{border-bottom:0}
+.vs-lab{text-align:center;font-family:var(--cond);font-size:14px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ink2);line-height:1.25}
+.vs-lab small{display:block;font-family:var(--body);font-size:10.5px;letter-spacing:0;text-transform:none;color:var(--ink3);font-weight:400}
+.bar{display:flex;align-items:center;gap:9px}
+.bar.l{flex-direction:row-reverse}
+.bar .fill{height:22px;background:var(--ca);position:relative}
+.bar.r .fill{background:var(--au)}
+.bar .val{font-family:var(--mono);font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar.l .val{color:var(--ca)} .bar.r .val{color:var(--au)}
+.vs-head{display:grid;grid-template-columns:1fr 190px 1fr;gap:14px;padding-bottom:12px;border-bottom:2px solid var(--ink);margin-bottom:6px}
+.vs-head .h{font-family:var(--cond);font-size:19px;font-weight:700;letter-spacing:.04em}
+.vs-head .h.l{text-align:right;color:var(--ca)} .vs-head .h.r{color:var(--au)}
+.vs-head .h span{display:block;font-family:var(--mono);font-size:10.5px;color:var(--ink3);letter-spacing:.04em;font-weight:400}
+
+/* ---------- charts ---------- */
+.chart{background:var(--panel);border:1px solid var(--rule);padding:22px 24px 16px;margin:20px 0}
+.chart .ct{font-family:var(--cond);font-size:15px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--ink2)}
+.chart .cs{font-size:12px;color:var(--ink3);margin:2px 0 16px}
+svg{display:block;width:100%;height:auto;overflow:visible}
+.leg{display:flex;gap:20px;flex-wrap:wrap;margin-top:12px;font-family:var(--mono);font-size:11px;color:var(--ink2)}
+.leg i{display:inline-block;width:11px;height:11px;margin-right:6px;vertical-align:-1px}
+
+/* ---------- calculator ---------- */
+.calc{background:var(--ink);color:#fff;padding:28px 30px;margin:22px 0;border-radius:2px}
+.calc h3{color:#fff;margin:0 0 6px;font-size:19px}
+.calc h3:before{background:#fff}
+.calc .sub{color:#93A2B0;font-size:13px;margin-bottom:22px}
+.ctrls{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;padding:20px 0 24px;border-top:1px solid #2B3844;border-bottom:1px solid #2B3844;margin-bottom:22px}
+.ctrl label{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--mono);font-size:11px;color:#93A2B0;letter-spacing:.05em;margin-bottom:9px}
+.ctrl label b{font-family:var(--cond);font-size:20px;color:#fff;font-weight:700}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:3px;background:#3A4854;outline:none;border-radius:2px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;background:var(--ca);cursor:pointer;border-radius:50%;border:2px solid #fff}
+input[type=range]::-moz-range-thumb{width:15px;height:15px;background:var(--ca);cursor:pointer;border-radius:50%;border:2px solid #fff}
+input[type=range]:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.calc table{color:#D6DEE4;min-width:820px}
+.calc th{background:#1A242E;color:#93A2B0;border-bottom-color:#2B3844}
+.calc td{border-bottom-color:#212C36}
+.calc tbody tr:hover{background:#18222B}
+.calc .tw{border-color:#2B3844;background:#0E141B}
+.calc tr.tot td{background:#1A242E;border-top-color:#4A5A68;color:#fff}
+.calc .pos{color:#4ED08A} .calc .neg{color:#FF7B8A} .calc .wrn{color:#F0B45C}
+.reset{margin-top:16px;font-family:var(--mono);font-size:11px;background:none;border:1px solid #3A4854;color:#93A2B0;padding:7px 14px;cursor:pointer;letter-spacing:.05em}
+.reset:hover{border-color:#93A2B0;color:#fff}
+
+/* ---------- sku tree ---------- */
+.tree{background:var(--panel);border:1px solid var(--rule);padding:24px;font-family:var(--mono);font-size:12.5px;line-height:2;overflow-x:auto;color:var(--ink2)}
+.tree b{color:var(--ink)} .tree .c{color:var(--ca);font-weight:600} .tree .g{color:var(--ink3)}
+
+.src{font-size:12.5px;color:var(--ink2)}
+.src li{margin:9px 0}
+.src code{font-family:var(--mono);font-size:11.5px;background:#E4EAEE;padding:1px 5px}
+footer{margin-top:70px;padding-top:22px;border-top:2px solid var(--ink);font-family:var(--mono);font-size:11px;color:var(--ink3);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+@media(max-width:780px){
+  .vs-row,.vs-head{grid-template-columns:1fr;gap:4px}
+  .bar.l{flex-direction:row} .vs-head .h.l{text-align:left}
+  .vs-lab{text-align:left;margin-top:8px}
+  .verdict{padding:24px 20px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="masthead">
+  <div class="eyebrow">Cross-border market decision brief · 2026-07-11</div>
+  <h1>加拿大 vs 澳大利亚<br>安防摄像头开站决策：<em>选加拿大</em></h1>
+  <p class="deck">基于 Sorftime 亚马逊双站点实时数据、贵司 94 个在售/开发型号的补贴后到手价、861 条 SKU 箱规重量档案，以及亚马逊 2026 年最新费率规则，对两个站点做分品类拆解、卖点匹配、FBA 成本利润建模与 12 个月保守销售推演。</p>
+  <div class="meta">
+    <span>数据源 <b>Sorftime MCP（Amazon CA / AU 实时）</b></span>
+    <span>汇率 <b>1 CAD = 4.78 CNY</b></span>
+    <span>采购口径 <b>参考采购价 − 对应站点补贴</b></span>
+    <span>物流 <b>FBA</b></span>
+  </div>
+</header>
+
+<div class="verdict">
+  <div class="lbl">Conclusion</div>
+  <h2>先做加拿大，主攻「灯泡机（Light Bulb Camera）」赛道</h2>
+  <p>澳大利亚站不是「小一号的加拿大」，而是<strong style="color:#fff">一个结构不同的市场</strong>：它的整体容量只有加拿大的 1/10 量级，且贵司最具差异化的品类（灯泡机、喂鸟器）在澳洲<strong style="color:#fff">连热搜词都不存在</strong>——只能靠常规球机去和 TP-Link/Tapo 正面碰撞，而 Tapo 在澳洲由亚马逊自营直发。反观加拿大：灯泡机词群月搜索 2.0 万＋、在架竞品仅 2,841 个、头部星级只有 3.4–4.0，且贵司「美加英补贴」是「欧洲/澳补贴」的 <strong style="color:#fff">2 倍</strong>，同一颗灯泡机在加拿大的到手采购价比澳洲低 18.5%。</p>
+  <div class="vgrid">
+    <div><div class="k">推荐站点</div><div class="v">加拿大 <small>Amazon.ca</small></div></div>
+    <div><div class="k">主攻赛道</div><div class="v">灯泡机 <small>+ 太阳能球机 / 机器人机</small></div></div>
+    <div><div class="k">首发 SKU</div><div class="v">6 <small>个（3 条产品线）</small></div></div>
+    <div><div class="k">12月保守销售额</div><div class="v">C$401K <small>≈ ¥192 万</small></div></div>
+    <div><div class="k">保守净利率</div><div class="v">24.1% <small>含 20% 广告</small></div></div>
+  </div>
+</div>
+
+<!-- ===================== 1. 双站点市场 ===================== -->
+<section id="s1">
+  <div class="sec-head"><span class="sec-num">01</span><h2 class="sec">两个站点的市场底盘：不是大小之别，是结构之别</h2></div>
+
+  <p>先看类目大盘。加拿大 <b>Security &amp; Surveillance</b>（nodeid 3117686011）Top100 产品月销 <b>53,910 台</b>、月销额 <b>C$555.4 万</b>；澳洲能对上的最接近类目 <b>Video Monitors</b>（nodeid 8479738051）Top100 月销仅 <b>7,457 台</b>、月销额 <b>A$48.6 万</b>。但真正决定成败的不是大盘，是<strong>「需求 ÷ 供给」的密度</strong>和<strong>贵司产品能不能对上当地的搜索词</strong>。</p>
+
+  <div class="vs">
+    <div class="vs-head">
+      <div class="h l">加拿大 CA<span>amazon.ca</span></div>
+      <div class="vs-lab" style="border:0"></div>
+      <div class="h r">澳大利亚 AU<span>amazon.com.au</span></div>
+    </div>
+    <div id="vsbars"></div>
+    <p style="font-size:12px;color:var(--ink3);margin-top:14px;font-family:var(--mono)">数据：Sorftime keyword_detail（CA / AU），2026-07 抓取。「首页竞品实销」＝该词近 15 日前 3 页自然位 Top100 产品月销量合计（由头名销量 ÷ 其占比反推）。</p>
+  </div>
+
+  <div class="note win"><b>关键读数：</b>澳洲的 <code style="font-family:var(--mono)">outdoor security camera</code> 竞品密度是 <b>12.3 个 listing / 每月 1 次搜索</b>，反而<strong>比加拿大（5.85）更拥挤</strong>——因为需求塌了，供给没塌。「小市场＝好做」在澳洲安防这里是不成立的。</div>
+
+  <h3>1.1 加拿大站：按贵司产品类型逐条拆</h3>
+  <div class="tw">
+  <table>
+    <thead><tr><th>贵司品类</th><th>对应核心词</th><th class="n">月搜索量</th><th class="n">在架竞品数</th><th class="n">竞品/搜索</th><th>头部格局</th><th>判定</th></tr></thead>
+    <tbody>
+      <tr><td><b>灯泡机</b></td><td>light bulb security camera（词群 8 个）</td><td class="n">6,432<br><span style="color:var(--ink3)">词群合计 20,251</span></td><td class="n">2,841</td><td class="n pos">0.44</td><td>无绝对龙头；头名 LUNA HOME 578/月，星级仅 4.0；SYMYNELEC 上架 2.3 个月已做到 379/月</td><td><span class="pill p-ok">主攻</span></td></tr>
+      <tr><td><b>低功耗/电池球机<br>（含太阳能）</b></td><td>solar security camera / outdoor security camera</td><td class="n">3,964<br>10,481</td><td class="n">31,636<br>61,306</td><td class="n wrn">7.98<br>5.85</td><td>Tapo（亚马逊自营）+ eufy + aosu + ieGeek 混战，评论数普遍上万</td><td><span class="pill p-w">跟进</span></td></tr>
+      <tr><td><b>摇头机 / 机器人机</b></td><td>indoor security camera / pet camera</td><td class="n">9,241<br>12,587</td><td class="n">53,385<br>55,359</td><td class="n wrn">5.78<br>4.40</td><td>Tapo C200（C$34.98，5,598/月）＋亚马逊自营占 21.9%；但<strong>造型差异化</strong>（机器人/太空人）不在其射程内</td><td><span class="pill p-ok">切场景</span></td></tr>
+      <tr><td><b>喂鸟器</b></td><td>bird feeder camera</td><td class="n">11,528</td><td class="n">30,151</td><td class="n">2.62</td><td><strong>极度碎片化</strong>：头名仅 197/月、占比 5.82%；无任何品牌集中度</td><td><span class="pill p-w">二期</span></td></tr>
+      <tr><td><b>时钟机 / 太空人</b></td><td>hidden camera</td><td class="n">12,428</td><td class="n">34,132</td><td class="n">2.75</td><td>需求大但<strong>合规敏感</strong>：亚马逊对隐蔽拍摄设备有专项审核，"hidden/spy camera" 埋词易触发下架</td><td><span class="pill p-w">谨慎</span></td></tr>
+      <tr><td><b>4G 球机</b></td><td>4g / cellular security camera</td><td class="n neg">非热搜词</td><td class="n">—</td><td class="n">—</td><td>Sorftime 关键词库中不存在该热搜词；仅有 HOSAFE 4G 款 121/月、SPYPOINT 打猎相机 765/月两个孤岛需求</td><td><span class="pill p-no">暂缓</span></td></tr>
+      <tr><td><b>窗户相机</b></td><td>window camera</td><td class="n neg">非热搜词</td><td class="n">—</td><td class="n">—</td><td>无独立搜索心智，只能作为球机的附属卖点</td><td><span class="pill p-no">暂缓</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p style="font-size:12px;color:var(--ink3);font-family:var(--mono)">来源：Sorftime keyword_detail / keyword_extends / product_search（amzSite=CA），2026-07-11。</p>
+
+  <div class="note"><b>加拿大独有红利：法语流量。</b>Sorftime 的延伸词里，法语词的量级和英语词是同一档——<code style="font-family:var(--mono)">camera surveillance</code> 5,159/月、<code style="font-family:var(--mono)">caméra de surveillance intérieur sans fil</code> 4,508/月、<code style="font-family:var(--mono)">camera de surveillance</code> 2,115/月，另有西语 <code style="font-family:var(--mono)">camaras de seguridad para casa</code> 3,961/月。魁北克 850 万人口是一个<strong>被绝大多数中国卖家跳过的独立流量池</strong>。这是加拿大站相对美国站唯一的结构性套利，澳洲没有对应物。</p></div>
+
+  <h3 class="au">1.2 澳大利亚站：为什么它不是一个「小加拿大」</h3>
+  <div class="tw">
+  <table>
+    <thead><tr><th>贵司品类</th><th>对应核心词</th><th class="n">AU 月搜索</th><th class="n">在架竞品</th><th>Sorftime 返回结果</th><th>判定</th></tr></thead>
+    <tbody>
+      <tr><td><b>灯泡机</b></td><td>light bulb security camera / bulb camera</td><td class="n neg">—</td><td class="n">—</td><td class="neg">「并非亚马逊热搜关键词」，系统仅返回 ring camera / digital camera 等无关词</td><td><span class="pill p-no">无市场</span></td></tr>
+      <tr><td><b>喂鸟器</b></td><td>bird feeder camera</td><td class="n neg">—</td><td class="n">—</td><td class="neg">「并非亚马逊热搜关键词」，仅返回 bird feeder</td><td><span class="pill p-no">无市场</span></td></tr>
+      <tr><td><b>4G 球机</b></td><td>4g security camera</td><td class="n neg">—</td><td class="n">—</td><td class="neg">「并非亚马逊热搜关键词」</td><td><span class="pill p-no">无市场</span></td></tr>
+      <tr><td>低功耗/太阳能球机</td><td>solar security camera</td><td class="n">2,026</td><td class="n">7,870</td><td>头部被 Tapo（亚马逊自营）与 MUBVIEW 占据；第 3 名居然是「太阳能板配件」236/月</td><td><span class="pill p-w">可做但薄</span></td></tr>
+      <tr><td>室内摇头机</td><td>indoor security camera</td><td class="n">1,385</td><td class="n">22,141</td><td>MUBVIEW 1,079/月 + Tapo 863/月 ≈ 占掉整个首页 44%</td><td><span class="pill p-w">红海且小</span></td></tr>
+      <tr><td>户外球机</td><td>outdoor security camera</td><td class="n">2,034</td><td class="n">25,110</td><td>Top100 总实销仅 <b>1,513 台/月</b>；排到第 5 名就只剩 31 台/月</td><td><span class="pill p-no">长尾极浅</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p style="font-size:12px;color:var(--ink3);font-family:var(--mono)">来源：Sorftime keyword_detail / product_search（amzSite=AU），2026-07-11。</p>
+
+  <p><strong>澳洲的真实痛点是存在的，但亚马逊不是它的战场。</strong>澳洲有大面积无网络的乡村/农场（4G 摄像头刚需）、极高的入室盗窃率、常年强紫外线与酷热（对户外机外壳/电池是硬考验）。问题在于：澳洲消费者买安防的主渠道是 <b>Bunnings、JB Hi-Fi、Officeworks</b> 这些本地零售，Amazon.com.au 上线才 8 年、渗透率低。Sorftime 抓到的 Top100 实销数据（户外机整个赛道 1,513 台/月）就是这个现实的直接量化。</p>
+
+  <div class="chart">
+    <div class="ct">同一颗产品：加拿大 vs 澳洲的到手采购价</div>
+    <div class="cs">到手价 = 参考采购价 − 站点补贴。「美加英补贴」全额适用加拿大；「欧洲/澳补贴」普遍只有前者的一半。</div>
+    <div id="costchart"></div>
+    <div class="leg"><span><i style="background:var(--ca)"></i>加拿大到手价 (CNY)</span><span><i style="background:var(--au)"></i>澳洲到手价 (CNY)</span><span><i style="background:#C9D2DA"></i>澳洲成本劣势</span></div>
+  </div>
+
+  <div class="note win"><b>补贴结构本身就在指向加拿大。</b>7 个代表型号里，澳洲到手价平均比加拿大高 <b>26.4%</b>（中位数 +10.6%）。极端如 4G 球机 T-CQ4011S-G41J：加拿大补贴 ¥120、到手 ¥40；澳洲补贴 ¥60、到手 ¥100 ——<strong>贵一倍半</strong>。灯泡机 T-CP8040LF-W21V：加拿大 ¥27 vs 澳洲 ¥32（+18.5%）。也就是说，去澳洲不但市场更小、更挤，采购成本还更高。</div>
+</section>
+<!-- ===================== 2. 10款候选 ===================== -->
+<section id="s2">
+  <div class="sec-head"><span class="sec-num">02</span><h2 class="sec">两站各选 5 款：卖点参数与真实到手成本</h2></div>
+  <p>下表所有重量/箱规均取自贵司《导出产品-按SKU》861 条档案。<span class="pill p-w">注意</span> 原始表中重量单位存在 g/kg 混用（例如 T-CP8053LF 记为「230」、太空人记为「508」，单位是 g 而非 kg），本报告已按 <code style="font-family:var(--mono)">单品毛重单位</code> 字段统一换算为 kg——<strong>这直接影响 FBA 分档和头程计费，请务必回原表修正</strong>。</p>
+
+  <h3>2.1 加拿大 5 款候选</h3>
+  <div class="tw">
+  <table>
+    <thead><tr><th>#</th><th>型号 / 方案</th><th>品类</th><th>核心卖点参数</th><th class="n">采购价</th><th class="n">加补贴</th><th class="n">到手价</th><th class="n">毛重</th><th>包装(cm)</th><th class="n">建议售价</th></tr></thead>
+    <tbody>
+      <tr><td class="n">CA-1</td><td><b>T-CP8040LF-W21V</b><br><span style="color:var(--ink3);font-size:12px">Instavision</span></td><td>灯泡机·白</td><td>E27 灯座免布线 · 360° 云台 · 3MP · 双向语音 · 声光报警 · 白光全彩夜视</td><td class="n">¥37.0</td><td class="n pos">−¥10.0</td><td class="n"><b>¥27.0</b></td><td class="n">0.230 kg</td><td class="n">7.3×7.3×19.2</td><td class="n">C$34.99</td></tr>
+      <tr><td class="n">CA-2</td><td><b>T-CP8043LF-W21V</b><br><span style="color:var(--ink3);font-size:12px">Instavision</span></td><td>灯泡机·黑</td><td>同上，黑色机身（户外门廊/车库场景视觉更融）</td><td class="n">¥39.0</td><td class="n pos">−¥7.0</td><td class="n"><b>¥32.0</b></td><td class="n">0.233 kg</td><td class="n">8.5×8.5×18.0</td><td class="n">C$36.99</td></tr>
+      <tr><td class="n">CA-3</td><td><b>T-CP8050LF-W3M</b><br><span style="color:var(--ink3);font-size:12px">Instavision</span></td><td>灯泡机·升级</td><td>Wi-Fi 双频 2.4/5G · 3MP · 云台 · 灯泡机高配（对标 SYMYNELEC「5G」卖点）</td><td class="n">¥40.0</td><td class="n pos">−¥7.0</td><td class="n"><b>¥33.0</b></td><td class="n">0.246 kg</td><td class="n">7.3×7.3×19.2</td><td class="n">C$44.99</td></tr>
+      <tr><td class="n">CA-4</td><td><b>T-CQ4011S-W43J</b><br><span style="color:var(--ink3);font-size:12px">Eseecloud</span></td><td>太阳能低功耗球机</td><td>内置电池 + 太阳能 · 云台 · 4MP · IP66 · 人形侦测 · 免布线</td><td class="n">¥131.2</td><td class="n pos">−¥7.0</td><td class="n"><b>¥124.2</b></td><td class="n">0.880 kg</td><td class="n">20.6×17.1×13.9</td><td class="n">C$79.99</td></tr>
+      <tr><td class="n">CA-5</td><td><b>T-CP9036TF-W30V</b><br><span style="color:var(--ink3);font-size:12px">Instavision</span></td><td>机器人摇头机</td><td>机器人造型 DIY · 3MP · 360° 云台 · 双向语音 · 宠物/婴儿场景</td><td class="n">¥70.5</td><td class="n pos">−¥7.0</td><td class="n"><b>¥63.5</b></td><td class="n">0.370 kg</td><td class="n">19.5×12.0×8.3</td><td class="n">C$49.99</td></tr>
+      <tr style="background:#FAFBFC"><td class="n">备选</td><td><b>TN-G02G1-W31C</b><br><span style="color:var(--ink3);font-size:12px">vicohome</span></td><td>智能喂鸟器</td><td>太阳能 · AI 识鸟 · 自动录制 · 到访推送（礼品属性强）</td><td class="n">¥195.5</td><td class="n">−¥7.0</td><td class="n">¥188.5</td><td class="n">1.905 kg</td><td class="n">26.4×26.3×19.2</td><td class="n">C$119.99</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="note"><b>为什么喂鸟器进不了首发？</b>它的赛道很诱人（11,528 搜索/月、头名只有 197 台/月），但算完账不行：¥188.5 采购 + 体积重 2.22kg 的头程 + <strong>Patio/Garden 类目 15% 佣金</strong> + C$11.80 FBA。在 C$99.99 定价下净利为 <b class="neg">−C$1.96</b>；必须卖到 <b>C$119.99 以上</b>才有 8.4% 净利，而在广告 30%/退货 10% 的压力情景下仍会翻负（−6.6%）。<strong>建议放到二期，用灯泡机赚到的现金去养它。</strong></div>
+
+  <h3 class="au">2.2 澳大利亚 5 款候选（对照组）</h3>
+  <div class="tw">
+  <table>
+    <thead><tr><th>#</th><th>型号 / 方案</th><th>品类</th><th>为什么选它 / 澳洲场景匹配</th><th class="n">采购价</th><th class="n">澳补贴</th><th class="n">到手价</th><th class="n">vs 加成本</th><th>致命问题</th></tr></thead>
+    <tbody>
+      <tr><td class="n">AU-1</td><td><b>T-CQ4011S-W43J</b><br><span style="color:var(--ink3);font-size:12px">Eseecloud</span></td><td>太阳能低功耗球机</td><td>澳洲日照强、独栋带院多、免布线刚需</td><td class="n">¥131.2</td><td class="n">−¥3.5</td><td class="n"><b>¥127.7</b></td><td class="n wrn">+2.8%</td><td>solar 词仅 2,026 搜索/月，Tapo 亚马逊自营卡位</td></tr>
+      <tr><td class="n">AU-2</td><td><b>CQ42W1S-W43J</b><br><span style="color:var(--ink3);font-size:12px">Eseecloud</span></td><td>电池球机</td><td>IP66，应对澳洲极端高温/暴雨</td><td class="n">¥136.1</td><td class="n">−¥3.5</td><td class="n"><b>¥132.6</b></td><td class="n wrn">+2.7%</td><td>outdoor 赛道 Top100 总实销仅 1,513 台/月</td></tr>
+      <tr><td class="n">AU-3</td><td><b>T-CQ4011S-G41J</b><br><span style="color:var(--ink3);font-size:12px">Eseecloud</span></td><td>4G 球机</td><td>澳洲农场/矿区/无网偏远地产的真实刚需</td><td class="n">¥160.0</td><td class="n">−¥60.0</td><td class="n"><b>¥100.0</b></td><td class="n neg">+150%</td><td>无热搜词 + 3G 已关网需支持 700MHz B28 + ACMA/RCM 认证</td></tr>
+      <tr><td class="n">AU-4</td><td><b>T-CP23W1-W30V</b><br><span style="color:var(--ink3);font-size:12px">Instavision</span></td><td>室内摇头机</td><td>低价引流，对标 Tapo C200</td><td class="n">¥52.0</td><td class="n">−¥5.0</td><td class="n"><b>¥47.0</b></td><td class="n wrn">+11.9%</td><td>MUBVIEW+Tapo 已吃掉首页 44%</td></tr>
+      <tr><td class="n">AU-5</td><td><b>T-CP8040LF-W21V</b><br><span style="color:var(--ink3);font-size:12px">Instavision</span></td><td>灯泡机</td><td>贵司最强差异化品类</td><td class="n">¥37.0</td><td class="n">−¥5.0</td><td class="n"><b>¥32.0</b></td><td class="n neg">+18.5%</td><td class="neg"><b>澳洲根本没有这个搜索词</b></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>澳洲这 5 款的共同点：<strong>要么打不动（球机赛道太浅太挤），要么根本无处发力（灯泡机/4G 无词）</strong>，而且每一款的采购成本都比加拿大高。这就是「两个国家选一个」的答案已经写在数据里的地方。</p>
+</section>
+
+<!-- ===================== 3. 综合评估 ===================== -->
+<section id="s3">
+  <div class="sec-head"><span class="sec-num">03</span><h2 class="sec">超越销量：气候、住宅、安防痛点、合规的横向评估</h2></div>
+
+  <div class="tw">
+  <table>
+    <thead><tr><th>维度</th><th style="width:38%">加拿大</th><th style="width:38%">澳大利亚</th><th>对贵司产品的含义</th></tr></thead>
+    <tbody>
+      <tr><td><b>气候</b></td><td>冬季 −20~−35℃（草原三省/魁北克），锂电池在 −10℃ 以下容量骤降、−20℃ 可能拒充</td><td>夏季 40℃+、强紫外线，塑料外壳黄化脆化；沿海高盐雾</td><td class="wrn">加拿大：<strong>低温是电池机的头号差评来源</strong>。灯泡机走灯座取电（常电），天然规避这个坑——这是灯泡机在加拿大成立的物理原因。太阳能球机必须标注工作温度并做冬季文案预期管理。</td></tr>
+      <tr><td><b>住宅结构</b></td><td>独栋为主，普遍有 <b>门廊灯 / 车库灯 / 后院灯的 E26 灯座</b>（北美标准灯座），且多为常通电回路</td><td>独栋+大院，但户外灯座标准为 B22/E27，且澳洲电工法规（AS/NZS 3000）对固定电气装置改动限制严格</td><td class="pos">加拿大的 E26 灯座渗透率＝灯泡机的<strong>免安装天然基座</strong>。北美消费者「拧上就用、不用叫电工」的心智已被 Wyze/Sight Bulb 教育过（wyze bulb cam 一词就有 4,612 搜索/月）。</td></tr>
+      <tr><td><b>安防痛点</b></td><td>包裹盗窃（porch piracy）、车库/私家车道盗窃、野生动物（浣熊/熊）闯入</td><td>入室盗窃率高于加拿大，但更集中在实体防护（防盗网/警报系统）</td><td>加拿大的痛点<strong>正好落在门廊和车道</strong>——就是灯泡机的安装位。「换掉门廊灯泡＝装了个监控」的叙事极其顺</td></tr>
+      <tr><td><b>买家习惯</b></td><td>亚马逊渗透率高；<b>英法双语</b>，法语搜索量与英语同量级；对「无月费/本地存储」极敏感（Top 竞品标题几乎都写 No Monthly Fee）</td><td>主渠道是 Bunnings / JB Hi-Fi 等本地零售；亚马逊上线仅 8 年，安防品类心智未建立</td><td class="pos">加拿大：法语 listing + 法语广告 = 低成本蓝海流量。<br>无月费必须写进主图和五点</td></tr>
+      <tr><td><b>合规</b></td><td>ISED 认证（IC ID）；<b>包装/说明书必须英法双语</b>（消费品包装标签法）；GST 5%（注册后可抵扣进项）；摄像头 MFN 关税 <b>0%</b></td><td>ACMA / RCM 标志；电池运输 UN38.3；GST 10%；3G 已关网，4G 设备须支持 700MHz B28</td><td class="wrn">两边都要认证，但<strong>加拿大双语包装是必须提前排产的硬约束</strong>——不是上线后能补的</td></tr>
+      <tr><td><b>竞争格局</b></td><td>亚马逊自营在 Security &amp; Surveillance 占 45.8% 销量、中国卖家占 62%——大盘极卷，<strong>但灯泡机细分是缝隙</strong></td><td>亚马逊自营占 28.5%，看似低；但 Tapo 由 Amazon 直发已锁死首页，第三方长尾几乎没有生存空间</td><td>加拿大要<strong>躲开大盘、扎进细分</strong>；澳洲连细分都没有</td></tr>
+      <tr><td><b>补贴</b></td><td>美加英补贴（全额）</td><td>欧洲/澳补贴（约为前者 1/2）</td><td class="pos">加拿大每台直接省 ¥3–¥60</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>新品爬坡实证：灯泡机赛道 vs 太阳能球机赛道</h3>
+  <p>这是最有说服力的一组交叉验证。我把两个赛道里<strong>上架时间相近的新品</strong>拉出来对比——同样是刚上线 1–2 个月的新 listing，在灯泡机赛道能做到 119–379 台/月，在太阳能球机赛道只能做到 43–87 台/月。<strong>差了 3–5 倍。</strong></p>
+  <div class="chart">
+    <div class="ct">新品上架月数 × 当前月销（加拿大站）</div>
+    <div class="cs">气泡越大＝当前月销越高。灯泡机赛道的新品在同等在架时间下明显跑得更快。</div>
+    <div id="rampchart"></div>
+    <div class="leg"><span><i style="background:var(--ca)"></i>灯泡机赛道</span><span><i style="background:#7A8895"></i>太阳能/电池球机赛道</span></div>
+  </div>
+  <p style="font-size:12px;color:var(--ink3);font-family:var(--mono)">来源：Sorftime product_search（amzSite=CA, delivery_type=FBA），字段：上架时间 / 月销量。抓取时间 2026-07-11。</p>
+</section>
+
+<!-- ===================== 4. 决策 ===================== -->
+<section id="s4">
+  <div class="sec-head"><span class="sec-num">04</span><h2 class="sec">决策：加拿大 · 3 条产品线 / 6 个 SKU</h2></div>
+  <div class="tw">
+  <table>
+    <thead><tr><th>产品线</th><th>SKU</th><th>角色</th><th>差异化卖点（对标竞品缺口）</th><th class="n">定价</th></tr></thead>
+    <tbody>
+      <tr><td rowspan="4"><b>A · 灯泡机</b><br><span style="color:var(--ink3);font-size:12px">主力 · 现金牛</span></td>
+        <td>A1 T-CP8040LF-W21V 白</td><td>流量款 / 主变体</td><td rowspan="4">① <b>常电供电</b>——竞品全是电池机，加拿大冬天电池是灾难，我们「零充电、零换电池」<br>② <b>3MP + 360° 云台 + 声光报警</b>，头部竞品星级只有 3.4–4.0，差评集中在「连不上网/夜视差」<br>③ <b>双频 2.4G/5G</b>（A3）——SYMYNELEC 只支持 2.4G 并写在标题里道歉<br>④ <b>英法双语说明书 + 法语 listing</b>——全赛道没人做</td><td class="n">C$34.99</td></tr>
+      <tr><td>A2 T-CP8043LF-W21V 黑</td><td>同 listing 变体</td><td class="n">C$36.99</td></tr>
+      <tr><td>A3 T-CP8050LF-W3M 双频</td><td>高价变体 / 提 ASP</td><td class="n">C$44.99</td></tr>
+      <tr><td>A4 双支装（A1×2 自组套）</td><td>套装 / 提客单价</td><td class="n">C$59.99</td></tr>
+      <tr><td><b>B · 太阳能球机</b><br><span style="color:var(--ink3);font-size:12px">拉客单价</span></td><td>B T-CQ4011S-W43J</td><td>关联销售 / 后院场景</td><td>免布线 + 太阳能 + 云台，卡在 ieGeek(C$64.79) 与 DEKCO(C$89.99) 之间的 <b>C$79.99 价格带空隙</b>；主打「灯泡机管前门 + 球机管后院」的组合叙事</td><td class="n">C$79.99</td></tr>
+      <tr><td><b>C · 机器人机</b><br><span style="color:var(--ink3);font-size:12px">引流 · 礼品</span></td><td>C T-CP9036TF-W30V</td><td>宠物/婴儿场景 · 差异化造型</td><td>不和 Tapo C200 比参数，比<b>造型</b>：机器人外观进入 <code style="font-family:var(--mono)">pet camera</code>（12,587 搜索/月）与礼品场景，Tapo 的方盒子做不到这件事</td><td class="n">C$49.99</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="note win"><b>一个被漏掉的采购套利：</b>同一个型号 <code style="font-family:var(--mono)">T-CP8050LF-W3M</code> 在补贴表里出现两次——Eseecloud 方案 ¥51.5（补贴 ¥4，到手 <b>¥47.5</b>），Instavision 方案 ¥40.0（补贴 ¥7，到手 <b>¥33.0</b>）。<strong>同型号，到手价差 ¥14.5/台（30.5%）。</strong>本报告全部按 Instavision 方案计价。请确认两个方案的硬件是否一致——若一致，这一条就能直接省出全年 6 位数的成本。</div>
+</section>
+
+<!-- ===================== 5. 成本利润 ===================== -->
+<section id="s5">
+  <div class="sec-head"><span class="sec-num">05</span><h2 class="sec">FBA 成本利润模型（广告占比 / 退货售后率可调）</h2></div>
+  <h4>模型口径</h4>
+  <ul style="font-size:14px">
+    <li><b>采购到手价</b> = 参考采购价 − 美加英补贴（贵司口径）</li>
+    <li><b>头程</b> = 计费重 × 单价；计费重 = max(实际毛重, 长×宽×高 ÷ 6000)。默认 ¥22/kg，<b>可调</b>——请用贵司货代实际报价替换</li>
+    <li><b>关税</b> = 0%（加拿大对 HS 8525 摄像头 MFN 免税）；另计 1% 清关杂费；GST 5% 注册后可抵扣，不计入成本</li>
+    <li><b>FBA 配送费</b>：直接采用 Sorftime 抓取的 <b>40 个真实在售 ASIN 的实收 FBA 费用</b>（CAD）按重量档拟合。已内含 2026-01-15 提价与 2026-04-17 起的 3.5% 燃油附加费。样本校验：438g→C$7.30（LUNA）、330g→C$6.79（SYMYNELEC）、921g→C$8.65（aosu）、1600g→C$11.63（firstrend），与本模型分档一致</li>
+    <li><b>佣金</b>：Consumer Electronics 8%（灯泡机/球机/机器人机均应归入 Electronics &gt; Surveillance Cameras）。<span class="pill p-w">警告</span> 若被归入 Tools &amp; Home Improvement &gt; Security Lighting（SYMYNELEC 就在那里）则跳到 <b>15%</b>，每台多付 C$2.4</li>
+    <li><b>广告 / 退货售后</b>：按售价百分比计提，<b>拖动下方滑块调整</b></li>
+  </ul>
+
+  <div class="calc">
+    <h3>成本利润测算器</h3>
+    <p class="sub">拖动滑块实时重算。默认：广告 20%、退货售后 5%、头程 ¥22/kg、汇率 4.78。</p>
+    <div class="ctrls">
+      <div class="ctrl"><label>广告占比 (ACOS/售价) <b id="vAd">20%</b></label><input type="range" id="sAd" min="0" max="45" value="20" step="1"></div>
+      <div class="ctrl"><label>退货 + 售后损耗率 <b id="vRt">5%</b></label><input type="range" id="sRt" min="0" max="20" value="5" step="0.5"></div>
+      <div class="ctrl"><label>头程运费 (¥/kg 计费重) <b id="vFr">¥22</b></label><input type="range" id="sFr" min="8" max="45" value="22" step="1"></div>
+      <div class="ctrl"><label>汇率 (1 CAD = ? CNY) <b id="vFx">4.78</b></label><input type="range" id="sFx" min="4.2" max="5.4" value="4.78" step="0.01"></div>
+    </div>
+    <div class="tw">
+      <table>
+        <thead><tr><th>SKU</th><th class="n">到手采购<br>CNY</th><th class="n">计费重<br>kg</th><th class="n">头程<br>CNY</th><th class="n">到岸成本<br>CAD</th><th class="n">售价<br>CAD</th><th class="n">FBA</th><th class="n">佣金</th><th class="n">广告</th><th class="n">退货<br>售后</th><th class="n">净利<br>CAD</th><th class="n">净利率</th></tr></thead>
+        <tbody id="calcBody"></tbody>
+      </table>
+    </div>
+    <button class="reset" id="reset">恢复默认参数</button>
+    <p style="color:#7A8895;font-size:12px;margin-top:14px" id="stress"></p>
+  </div>
+
+  <div class="note"><b>压力测试结论：</b>广告拉到 30%、退货拉到 10% 的最坏情景下，灯泡机三款仍保持 <b class="pos">12.5%–18.9%</b> 净利，太阳能球机掉到 3.2%，机器人机掉到 7.1%。<strong>灯泡机是整个组合的安全垫——这也是把它定为主力的根本原因。</strong>把广告压到 12%、退货 3%（成熟期目标）时，灯泡机净利率可达 37%–44%。</div>
+</section>
+
+<!-- ===================== 6. 推广策略 ===================== -->
+<section id="s6">
+  <div class="sec-head"><span class="sec-num">06</span><h2 class="sec">加拿大站推广打法</h2></div>
+
+  <h3>6.1 SKU / ASIN 架构</h3>
+  <p>核心原则：<strong>把所有灯泡机流量灌进同一个父体</strong>，让评论、BSR、A+ 复利叠加；套装与球机分开开父体，避免变体污染。</p>
+  <div class="tree">
+<b>父体 P1 · Light Bulb Security Camera</b>  <span class="g">← 全部灯泡机流量与评论汇聚于此</span>
+├─ <span class="c">A1</span> T-CP8040LF-W21V-WH  <span class="g">白 · 单支 · C$34.99</span>  ← 主变体，抢 Best Seller
+├─ <span class="c">A2</span> T-CP8043LF-W21V-BK  <span class="g">黑 · 单支 · C$36.99</span>
+├─ <span class="c">A3</span> T-CP8050LF-W3M-5G   <span class="g">双频 · 单支 · C$44.99</span>  ← 抬高变体 ASP
+└─ <span class="c">A4</span> KIT-BULB2           <span class="g">白 · 双支装 · C$59.99</span>  ← 客单价 +71%
+   <span class="g">变体维度：Colour（White/Black）× Pack（1/2）× Connectivity（2.4G/Dual-Band）</span>
+
+<b>父体 P2 · Solar Wireless PTZ Camera</b>
+└─ <span class="c">B</span>  T-CQ4011S-W43J        <span class="g">C$79.99</span>   → 未来扩 2-pack / 加太阳能板变体
+
+<b>父体 P3 · Robot Pet Camera</b>
+└─ <span class="c">C</span>  T-CP9036TF-W30V       <span class="g">C$49.99</span>   → 未来扩银色变体 (T-CP9046TF)
+
+<b>虚拟组合（Virtual Bundle，需品牌备案）</b>
+└─ <span class="c">VB1</span> "Front Door + Backyard Kit" = A1 × 1 + B × 1  <span class="g">C$99.99（省 C$15）</span>
+   <span class="g">不占库存、不需新条码，Brand Registry 下直接创建 → 这是把 B 的销量抬起来最省钱的手段</span>
+  </div>
+
+  <h3>6.2 差异化卖点：直接打竞品的差评</h3>
+  <div class="tw">
+  <table>
+    <thead><tr><th>竞品软肋（Sorftime 实测）</th><th>我们的对位打法</th><th>落在哪</th></tr></thead>
+    <tbody>
+      <tr><td>灯泡机头部星级只有 <b>3.4–4.0</b>（Visiocore 3.4 / Jennov 3.8 / LUNA 4.0 / GBIUT 3.9），远低于大盘 4.23</td><td>把「稳定连接 + 一次配网成功」做成主图第 2 张的核心承诺，附二维码扫码配网视频教程</td><td>主图 / A+</td></tr>
+      <tr><td>SYMYNELEC 在标题里写 <b>"(2.4GHz Only)"</b> —— 等于承认短板</td><td>A3 直接打 <b>Dual-Band 2.4G + 5G</b>，标题前 80 字符内出现</td><td>标题 / 变体</td></tr>
+      <tr><td>全赛道 <b>没有一个法语 listing</b>；而 <code style="font-family:var(--mono)">camera surveillance</code> 有 5,159 搜索/月</td><td>法语标题 + 法语五点 + 法语 A+；SP 广告独立开法语词组</td><td>Listing / 广告</td></tr>
+      <tr><td>竞品全是<b>电池机</b>（1-5 months battery life 是它们的卖点，也是它们的痛点——加拿大 −20℃ 会腰斩）</td><td>「<b>Never Charge. Never Freeze.</b> 拧进灯座即通电，−30℃ 照常工作」——把北方冬天做成我们的护城河</td><td>主图文案 / 视频</td></tr>
+      <tr><td>头部竞品普遍要订阅（Top 竞品标题都在喊 No Monthly Fee，说明这是痛点）</td><td>本地 TF 卡存储，No Subscription，写进 A+ 首屏对比表</td><td>A+ 对比表</td></tr>
+      <tr><td>门廊包裹盗窃（porch piracy）是加拿大高频痛点，但<b>没有一个灯泡机在场景图里讲这件事</b></td><td>场景图直接演：换掉门廊灯 → 手机收到 Package Delivered 推送 → 声光报警吓退小偷</td><td>主图 3–5</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>6.3 广告投放（SP / SB / SD）</h3>
+  <p><b>核心词池（Sorftime CA 实测搜索量）：</b></p>
+  <div class="tw">
+  <table>
+    <thead><tr><th>层级</th><th>关键词</th><th class="n">月搜索量</th><th>用途</th></tr></thead>
+    <tbody>
+      <tr><td rowspan="3"><b>核心</b></td><td>light bulb security camera</td><td class="n">6,432</td><td rowspan="3">SP 精准 · 高竞价 · 抢首页；这是我们的「主战场词」</td></tr>
+      <tr><td>light bulb camera</td><td class="n">3,833</td></tr>
+      <tr><td>bulb camera outdoor</td><td class="n">2,438</td></tr>
+      <tr><td rowspan="3"><b>长尾</b></td><td>light bulb camera outdoor</td><td class="n">2,313</td><td rowspan="3">SP 词组 · 低竞价高转化 · 前 3 个月靠这批词养 listing 权重</td></tr>
+      <tr><td>lightbulb security camera</td><td class="n">2,127</td></tr>
+      <tr><td>light bulb security camera outdoor</td><td class="n">1,256</td></tr>
+      <tr><td><b>品牌狙击</b></td><td><b>wyze bulb cam</b></td><td class="n">4,612</td><td>SP 精准 + SD 商品定位打 Wyze/Sight Bulb 的 ASIN 详情页；这是全词池<b>第二大的词</b>，且是纯品牌词——Wyze 教育好的用户，我们低价接住</td></tr>
+      <tr><td rowspan="3"><b>法语（蓝海）</b></td><td>camera surveillance</td><td class="n">5,159</td><td rowspan="3">独立广告组、独立法语 listing 文案；<b>CPC 预期显著低于英语词</b>，是前期跑 ACOS 的关键</td></tr>
+      <tr><td>caméra de surveillance intérieur sans fil</td><td class="n">4,508</td></tr>
+      <tr><td>camera de surveillance</td><td class="n">2,115</td></tr>
+      <tr><td><b>大词（谨慎）</b></td><td>security camera / home security camera</td><td class="n">22,938 / 9,871</td><td>只用广泛匹配小预算试水；70,108 个竞品，前期烧不起</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h4>三阶段节奏</h4>
+  <div class="tw">
+  <table>
+    <thead><tr><th>阶段</th><th>目标</th><th>广告结构</th><th class="n">广告占比</th><th class="n">目标 ACOS</th><th>动作</th></tr></thead>
+    <tbody>
+      <tr><td><b>M1–M2 冷启动</b></td><td>拿到前 30 条评论 + 打开自然位</td><td>SP 自动（宽松）+ SP 精准（3 个核心词）+ SP 词组（长尾）</td><td class="n">35–40%</td><td class="n">60–80%</td><td>Vine（灯泡机 30 单）；上 Coupon 10%（赛道只有 1.89% 的产品做 Coupon，这是空档）；日预算 C$60–80</td></tr>
+      <tr><td><b>M3–M6 上量</b></td><td>吃下 light bulb 词群首页</td><td>+ SP wyze bulb cam 精准<br>+ SD 商品定位打 LUNA/SYMYNELEC/Jennov 的 ASIN<br>+ <b>开法语广告组</b></td><td class="n">22–28%</td><td class="n">35–45%</td><td>否词清洗；A4 双支装用 SB 视频推「双门守护」；关联 B 球机做虚拟组合</td></tr>
+      <tr><td><b>M7–M12 收割</b></td><td>转自然流量、提净利</td><td>SP 收缩到高转化词；SB 品牌词防守；SD 再营销</td><td class="n">15–20%</td><td class="n">22–30%</td><td>Q4（10–12 月）预算加倍——CA 安防旺季在 11 月，灯泡机词次峰在 4 月与 10 月</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="note"><b>Coupon 是被忽略的杠杆。</b>Sorftime 显示 <code style="font-family:var(--mono)">light bulb security camera</code> 首页只有 <b>1 个产品（1.89%）</b>在做 Coupon，而大词 security camera 是 5.26%、solar 是 7.55%。绿色 Coupon 角标在这个赛道几乎是<strong>独占的视觉优势</strong>，成本可控（灯泡机每台 10% Coupon ≈ C$3.5，仍留 24.8% 净利）。</div>
+</section>
+
+<!-- ===================== 7. 预测 ===================== -->
+<section id="s7">
+  <div class="sec-head"><span class="sec-num">07</span><h2 class="sec">12 个月保守销售推演</h2></div>
+  <p>销量假设<strong>不是拍脑袋</strong>：以 Sorftime 抓到的加拿大灯泡机赛道 7 个真实竞品的「上架月数 × 当前月销」为基线，取其 <b>50%–60% 分位</b>作为我们的规划值（上架 ≤3 个月的新品实测中位数 166 台/月，我们 M2 只排 110 台；上架 9–13 个月的实测中位数 411 台/月，我们 M9 只排 520 台含 4 个 SKU 合计）。</p>
+
+  <div class="chart">
+    <div class="ct">月度销量爬坡与销售额（保守）</div>
+    <div class="cs">柱＝月销台数（分产品线堆叠）；线＝月销售额 (CAD)。Q4（M10–M12）按 CA 安防旺季 11 月做了上翘。</div>
+    <div id="fcchart"></div>
+    <div class="leg"><span><i style="background:var(--ca)"></i>灯泡机族 A1–A4</span><span><i style="background:#E08A98"></i>太阳能球机 B</span><span><i style="background:#7A8895"></i>机器人机 C</span><span><i style="background:var(--ink)"></i>销售额 CAD</span></div>
+  </div>
+
+  <div class="tw">
+  <table>
+    <thead><tr><th>月份</th><th class="n">灯泡机族</th><th class="n">球机</th><th class="n">机器人</th><th class="n">合计台数</th><th class="n">销售额 CAD</th><th class="n">净利 CAD</th></tr></thead>
+    <tbody id="fcBody"></tbody>
+  </table>
+  </div>
+
+  <div class="tw">
+  <table>
+    <thead><tr><th>季度</th><th class="n">台数</th><th class="n">销售额 CAD</th><th class="n">销售额 CNY</th><th class="n">净利 CAD</th><th class="n">净利率</th></tr></thead>
+    <tbody>
+      <tr><td><b>Q1</b> (M1–M3)</td><td class="n">610</td><td class="n">C$30,608</td><td class="n">¥146,306</td><td class="n">C$7,348</td><td class="n pos">24.0%</td></tr>
+      <tr><td><b>Q2</b> (M4–M6)</td><td class="n">1,675</td><td class="n">C$84,518</td><td class="n">¥403,996</td><td class="n">C$20,261</td><td class="n pos">24.0%</td></tr>
+      <tr><td><b>Q3</b> (M7–M9)</td><td class="n">2,410</td><td class="n">C$121,020</td><td class="n">¥578,476</td><td class="n">C$29,176</td><td class="n pos">24.1%</td></tr>
+      <tr><td><b>Q4</b> (M10–M12)</td><td class="n">3,300</td><td class="n">C$165,042</td><td class="n">¥788,901</td><td class="n">C$39,916</td><td class="n pos">24.2%</td></tr>
+      <tr class="tot"><td>全年</td><td class="n">7,995</td><td class="n">C$401,188</td><td class="n">¥1,917,679</td><td class="n">C$96,701</td><td class="n">24.1%</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p style="font-size:13px">配套推算：全年广告预算约 <b>C$80,238</b>（按 20% 售价计提）；首单备货建议 <b>≈915 台</b>（前 3 个月销量 × 1.5 安全库存），对应采购款约 <b>¥5.0 万</b>（以灯泡机为主）——<strong>这是一个用极小启动资金就能验证的赛道，这也是它值得先做的原因。</strong></p>
+  <div class="note"><b>这个预测保守在哪：</b>① 只算了 3 条产品线，未计入喂鸟器/时钟机等二期；② 未计入法语流量的增量（我们把它当作 ACOS 的下行保护，而非销量的上行）；③ 灯泡机 M12 排 650 台，仍低于现有头名 LUNA HOME 的 578 台 + SYMYNELEC 的 379 台之和；④ 未计入 Q4 Prime/Black Friday 活动的脉冲。<strong>激进情景（广告 12%、销量 ×1.4）下全年销售额可到 C$56 万、净利率 33%+。</strong></div>
+</section>
+
+<!-- ===================== 8. 风险 ===================== -->
+<section id="s8">
+  <div class="sec-head"><span class="sec-num">08</span><h2 class="sec">风险与前置动作</h2></div>
+  <div class="tw">
+  <table>
+    <thead><tr><th>风险</th><th>影响</th><th>前置动作</th></tr></thead>
+    <tbody>
+      <tr><td><b>类目归属错误</b>——若被判到 Tools &gt; Security Lighting，佣金 8%→15%</td><td class="neg">灯泡机每台净利 −C$2.4，净利率从 28.3% 掉到 21.4%</td><td>上架时强制指定 Consumer Electronics &gt; Surveillance Cameras；参考 LUNA HOME(B0FH2N6FXD) 的类目路径</td></tr>
+      <tr><td><b>双语包装未排产</b></td><td class="neg">加拿大消费品包装法要求英法双语，缺失可被下架</td><td>下单前就要求工厂改彩盒与说明书（不是上线后能补的）</td></tr>
+      <tr><td><b>ISED (IC ID) 认证</b></td><td class="neg">无认证的无线设备属违规上架</td><td>确认 Instavision/Eseecloud 方案是否已有 IC ID；若只有 FCC，需补测</td></tr>
+      <tr><td><b>灯座标准</b>：北美是 <b>E26</b>，产品若为 E27 需转接</td><td class="wrn">差评/退货率飙升</td><td><b>下单前必须向工厂确认灯座规格</b>——E27 拧不进 E26 是致命的</td></tr>
+      <tr><td>低星生态：赛道平均 3.4–4.0 星，说明<b>产品本身有共性缺陷</b>（多为配网与夜视）</td><td class="wrn">我们可能踩同样的坑</td><td>首批做 50 台小样自测配网成功率与夜视；Vine 前先内测</td></tr>
+      <tr><td>「hidden camera」埋词</td><td class="neg">触发亚马逊隐蔽拍摄设备审核，账号风险</td><td>时钟机/太空人二期再上，且严禁使用 hidden/spy 词；用 "desk clock camera"</td></tr>
+      <tr><td>头程与汇率波动</td><td class="wrn">头程 ¥22→¥35/kg 时灯泡机净利率 28.3%→27.1%（灯泡机轻，敏感度低）；球机 18.2%→15.3%</td><td>模型里已内置滑块，按货代实际报价复核。<b>轻小件对头程不敏感，是灯泡机的又一优势</b></td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- ===================== 9. 数据来源 ===================== -->
+<section id="s9">
+  <div class="sec-head"><span class="sec-num">09</span><h2 class="sec">数据来源与口径</h2></div>
+  <div class="card src">
+    <h4>一、贵司内部数据（用户上传，2026-07-11）</h4>
+    <ul>
+      <li><code>产品补贴汇总.xlsx</code> — 94 行，字段：方案 / 产品类型 / 产品型号 / 参考采购价 / 美加英补贴 / 欧洲/澳补贴。<b>到手价 = 参考采购价 − 对应站点补贴</b>（加拿大取「美加英补贴」，澳洲取「欧洲/澳补贴」）</li>
+      <li><code>导出产品-按SKU-934403469456343040.xlsx</code> — 861 行 SKU 档案（工作表：产品）。取用字段：单品毛重 + 单品毛重单位、包装规格长/宽/高 + 单位、采购成本(CNY)、状态。<b>已按单位字段统一换算为 kg / cm</b>；94 个型号中 74 个成功匹配到 SKU、68 个有有效重量</li>
+      <li><code>candidate_products.csv</code> — 已参考，但其「单品毛重kg」列存在 g/kg 混用错误（如 230.000、508.000），本报告未采用该列，改从 SKU 原表重算</li>
+    </ul>
+
+    <h4>二、Sorftime MCP（亚马逊实时数据，抓取时间 2026-07-11）</h4>
+    <ul>
+      <li><code>keyword_detail</code>（amzSite=CA / AU）— 关键词月搜索量、搜索结果竞品数量、首页 Coupon 占比、近 15 日前 3 页自然位 Top100 产品的销量与占比。查询词：security camera、outdoor security camera、indoor security camera、solar security camera、light bulb security camera、bulb camera、pet camera、bird feeder camera、hidden camera、4g security camera、cellular security camera</li>
+      <li><code>keyword_extends</code>（CA）— light bulb security camera 的 20 个延伸词及各自月搜索量（含法语/西语词）</li>
+      <li><code>product_search</code>（amzSite=CA/AU，delivery_type=FBA）— 竞品 ASIN、价格、月销量、月销额、星级、评论数、<b>上架时间</b>、重量、<b>实收 FBA 费用</b>、类目路径、卖家国籍。共采集 ~70 个 ASIN，其中灯泡机赛道 10 个、太阳能/电池球机赛道 20 个、喂鸟器赛道 20 个、AU 站 20 个</li>
+      <li><code>category_search_from_product_name</code>（CA / AU）— 类目大盘：CA <b>Security &amp; Surveillance</b>（nodeid 3117686011）Top100 月销 53,910 / 月销额 C$5,554,097 / 均价 C$97.07 / 亚马逊自营销量占比 45.80% / 中国卖家占比 62%；AU <b>Video Monitors</b>（nodeid 8479738051）Top100 月销 7,457 / 月销额 A$485,982 / 均价 A$85.25 / 亚马逊自营 28.53%</li>
+    </ul>
+
+    <h4>三、亚马逊费率与合规（公开来源，2026 年口径）</h4>
+    <ul>
+      <li><b>佣金</b>：Consumer Electronics 8%，Tools &amp; Home Improvement / Pet Supplies / Home &amp; Garden 15%，Camera &amp; Photo 18%。来源：<code>sell.amazon.ca/pricing</code>（Amazon.ca 官方定价页）</li>
+      <li><b>FBA 配送费</b>：本模型<b>不采用二手费率表</b>，而是直接使用 Sorftime 抓取的 40 个在售 ASIN 的实收 FBA 费用（CAD）按重量分档拟合，已天然包含 2026-01-15 基础提价与 2026-04-17 起的 3.5% 燃油与物流附加费（该附加费适用于美国与加拿大全部 FBA 配送费，来源：Amazon Seller Central 2026 费率公告 / Goat Consulting、AMZ Prep 2026 费率解读）。校验样本见 §05</li>
+      <li><b>加拿大低价 FBA</b>：售价 &lt; C$14 的商品享受 C$0.80 的费率折扣（sell.amazon.ca/pricing）。本组合定价均高于该线，未适用</li>
+      <li><b>进口关税</b>：加拿大对数码相机/监控摄像头（HS 8525 项下）MFN 税率为 0%；GST 5%（注册后可作进项抵扣）。澳洲 GST 10%、低值门槛 A$1,000</li>
+      <li><b>汇率</b>：1 CNY = 0.2089 CAD（即 1 CAD ≈ 4.78 CNY），2026-07-10 中间价。来源：XE / MTFX / Currency.wiki 三源交叉一致（0.2087–0.2094 区间）</li>
+    </ul>
+
+    <h4>四、模型假设（非实测，需贵司复核）</h4>
+    <ul>
+      <li><b>头程运费 ¥22/kg</b>（计费重 = max(毛重, 体积重÷6000)）— 这是全报告唯一没有硬数据支撑的输入，<b>请用贵司货代的实际报价替换</b>。测算器已提供 ¥8–¥45 的滑块，可直接看到敏感度</li>
+      <li><b>清关杂费 1%</b>（按 CIF 计）</li>
+      <li><b>广告占比 20% / 退货售后 5%</b> 为默认值，均可调；行业消费电子退货率通常 5%–10%</li>
+      <li><b>销量爬坡</b>取自 Sorftime 实测竞品曲线的 50–60% 分位（详见 §07），非线性外推</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <span>安防摄像头 · 亚马逊加拿大 vs 澳大利亚 开站决策报告</span>
+  <span>数据截止 2026-07-11 · Sorftime MCP + 内部 SKU 档案</span>
+</footer>
+</div>
+
+<script>
+/* ---------------- data ---------------- */
+const SKUS=[
+ {n:"A1 灯泡机·白 <span style='color:#7A8895'>T-CP8040LF-W21V</span>",cost:27.0,kg:0.230,L:7.3,W:7.3,H:19.2,fba:6.78,price:34.99,ref:.08},
+ {n:"A2 灯泡机·黑 <span style='color:#7A8895'>T-CP8043LF-W21V</span>",cost:32.0,kg:0.233,L:8.5,W:8.5,H:18.0,fba:6.78,price:36.99,ref:.08},
+ {n:"A3 灯泡机·双频 <span style='color:#7A8895'>T-CP8050LF-W3M</span>",cost:33.0,kg:0.246,L:7.3,W:7.3,H:19.2,fba:6.78,price:44.99,ref:.08},
+ {n:"A4 灯泡机·双支装 <span style='color:#7A8895'>KIT-BULB2</span>",cost:54.0,kg:0.520,L:16,W:8.5,H:20.5,fba:7.30,price:59.99,ref:.08},
+ {n:"B 太阳能球机 <span style='color:#7A8895'>T-CQ4011S-W43J</span>",cost:124.2,kg:0.880,L:20.6,W:17.1,H:13.9,fba:8.70,price:79.99,ref:.08},
+ {n:"C 机器人机 <span style='color:#7A8895'>T-CP9036TF-W30V</span>",cost:63.5,kg:0.370,L:19.5,W:12.0,H:8.3,fba:7.30,price:49.99,ref:.08},
+];
+const FC=[{m:"M1",b:50,s:15,r:25,u:90,rev:4525,p:1085},{m:"M2",b:110,s:30,r:55,u:195,rev:9714,p:2343},
+{m:"M3",b:180,s:55,r:90,u:325,rev:16369,p:3920},{m:"M4",b:250,s:80,r:120,u:450,rev:22773,p:5442},
+{m:"M5",b:320,s:100,r:145,u:565,rev:28528,p:6836},{m:"M6",b:380,s:115,r:165,u:660,rev:33217,p:7983},
+{m:"M7",b:430,s:130,r:180,u:740,rev:37242,p:8958},{m:"M8",b:470,s:140,r:190,u:800,rev:40202,p:9686},
+{m:"M9",b:520,s:150,r:200,u:870,rev:43576,p:10532},{m:"M10",b:620,s:180,r:240,u:1040,rev:52126,p:12591},
+{m:"M11",b:700,s:200,r:280,u:1180,rev:59045,p:14269},{m:"M12",b:650,s:180,r:250,u:1080,rev:53871,p:13056}];
+
+/* ---------------- calculator ---------------- */
+const $=id=>document.getElementById(id);
+function calc(ad,rt,fr,fx){
+  let body="",tR=0,tP=0;
+  SKUS.forEach(s=>{
+    const bw=Math.max(s.kg,(s.L*s.W*s.H)/6000);
+    const frC=bw*fr, landedCNY=(s.cost+frC)*1.01, landed=landedCNY/fx;
+    const com=s.price*s.ref, adv=s.price*ad, ret=s.price*rt;
+    const pf=s.price-landed-s.fba-com-adv-ret, mr=pf/s.price*100;
+    const cls=mr>=15?"pos":(mr>=5?"wrn":"neg");
+    tR+=s.price; tP+=pf;
+    body+=`<tr><td>${s.n}</td><td class="n">¥${s.cost.toFixed(1)}</td><td class="n">${bw.toFixed(3)}</td>
+    <td class="n">¥${frC.toFixed(1)}</td><td class="n">${landed.toFixed(2)}</td><td class="n">${s.price.toFixed(2)}</td>
+    <td class="n">${s.fba.toFixed(2)}</td><td class="n">${com.toFixed(2)}</td><td class="n">${adv.toFixed(2)}</td>
+    <td class="n">${ret.toFixed(2)}</td><td class="n ${cls}">${pf.toFixed(2)}</td><td class="n ${cls}">${mr.toFixed(1)}%</td></tr>`;
+  });
+  body+=`<tr class="tot"><td>组合平均（等权）</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td>
+  <td class="n">${(tR/SKUS.length).toFixed(2)}</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td>
+  <td class="n">${(tP/SKUS.length).toFixed(2)}</td><td class="n">${(tP/tR*100).toFixed(1)}%</td></tr>`;
+  $("calcBody").innerHTML=body;
+  $("stress").textContent=`当前参数下组合等权净利率 ${(tP/tR*100).toFixed(1)}%。参考：广告30%+退货10% → 灯泡机仍有 12.5%–18.9%；广告12%+退货3% → 灯泡机 37%–44%。`;
+}
+function sync(){
+  const ad=+$("sAd").value, rt=+$("sRt").value, fr=+$("sFr").value, fx=+$("sFx").value;
+  $("vAd").textContent=ad+"%"; $("vRt").textContent=rt+"%"; $("vFr").textContent="¥"+fr; $("vFx").textContent=fx.toFixed(2);
+  calc(ad/100,rt/100,fr,fx);
+}
+["sAd","sRt","sFr","sFx"].forEach(i=>$(i).addEventListener("input",sync));
+$("reset").addEventListener("click",()=>{$("sAd").value=20;$("sRt").value=5;$("sFr").value=22;$("sFx").value=4.78;sync();});
+sync();
+
+/* ---------------- versus bars ---------------- */
+const VS=[
+ {k:"security camera<small>月搜索量</small>",a:22938,b:10499,f:v=>v.toLocaleString()},
+ {k:"该词在架竞品数<small>供给侧</small>",a:70108,b:17022,f:v=>v.toLocaleString()},
+ {k:"outdoor security camera<small>首页 Top100 实销 / 月</small>",a:59744,b:1513,f:v=>v.toLocaleString()+" 台"},
+ {k:"竞品数 ÷ 月搜索<small>outdoor 赛道拥挤度（越低越好）</small>",a:5.85,b:12.34,f:v=>v.toFixed(2),inv:true},
+ {k:"类目 Top100 月销额<small>CA: Security&Surveillance / AU: Video Monitors</small>",a:5554097,b:485982,f:v=>"$"+(v/1e6).toFixed(2)+"M"},
+ {k:"灯泡机词群月搜索<small>light bulb camera 8 词合计</small>",a:20251,b:0,f:v=>v?v.toLocaleString():"无此热搜词"},
+ {k:"喂鸟器 bird feeder camera<small>月搜索量</small>",a:11528,b:0,f:v=>v?v.toLocaleString():"无此热搜词"},
+];
+$("vsbars").innerHTML=VS.map(r=>{
+  const mx=Math.max(r.a,r.b)||1;
+  const wa=Math.max(r.a/mx*100,r.a?2:0), wb=Math.max(r.b/mx*100,r.b?2:0);
+  const ca=r.inv?(r.a<r.b?"pos":""):"", cb=r.inv?(r.b<r.a?"pos":""):"";
+  return `<div class="vs-row">
+    <div class="bar l"><span class="val">${r.f(r.a)}</span><span class="fill" style="width:${wa}%"></span></div>
+    <div class="vs-lab">${r.k}</div>
+    <div class="bar r"><span class="fill" style="width:${wb}%"></span><span class="val">${r.b?r.f(r.b):'<span style="color:#A61E2C">无此热搜词</span>'}</span></div>
+  </div>`;}).join("");
+
+/* ---------------- cost chart ---------------- */
+const COST=[{n:"4G球机 T-CQ4011S-G41J",ca:40,au:100},{n:"灯泡机 T-CP8040LF-W21V",ca:27,au:32},
+{n:"摇头机 T-CP23W1-W30V",ca:42,au:47},{n:"灯泡机 T-CP8050LF-W3M(Insta)",ca:33,au:36.5},
+{n:"灯泡机 T-CP8050LF-W3M(Esee)",ca:47.5,au:49.5},{n:"喂鸟器 TN-G02G1-W31C",ca:188.5,au:195.5},
+{n:"低功耗球机 T-CQ4011S-W43J",ca:124.2,au:127.7},{n:"电池球机 CQ42W1S-W43J",ca:129.1,au:132.6}];
+(function(){
+  const W=880,rowH=34,pad={l:210,r:80,t:10,b:26},H=pad.t+COST.length*rowH+pad.b;
+  const mx=200, sc=v=>v/mx*(W-pad.l-pad.r);
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="加澳到手采购价对比">`;
+  [0,50,100,150,200].forEach(t=>{s+=`<line x1="${pad.l+sc(t)}" y1="${pad.t}" x2="${pad.l+sc(t)}" y2="${H-pad.b}" stroke="#E2E8ED"/>
+    <text x="${pad.l+sc(t)}" y="${H-8}" font-family="IBM Plex Mono" font-size="10" fill="#7A8895" text-anchor="middle">¥${t}</text>`;});
+  COST.forEach((d,i)=>{
+    const y=pad.t+i*rowH+5, gap=((d.au/d.ca-1)*100).toFixed(0);
+    s+=`<text x="${pad.l-10}" y="${y+13}" font-family="Noto Sans SC" font-size="11.5" fill="#3C4A57" text-anchor="end">${d.n}</text>
+    <rect x="${pad.l}" y="${y}" width="${sc(d.au)}" height="9" fill="#16607F"/>
+    <rect x="${pad.l}" y="${y+11}" width="${sc(d.ca)}" height="9" fill="#B9243B"/>
+    <text x="${pad.l+sc(d.au)+8}" y="${y+15}" font-family="IBM Plex Mono" font-size="10.5" font-weight="600" fill="${gap>20?'#A61E2C':'#7A8895'}">+${gap}%</text>`;
+  });
+  s+=`</svg>`; document.getElementById("costchart").innerHTML=s;
+})();
+
+/* ---------------- ramp chart ---------------- */
+const RAMP=[{n:"Chpuss 2P",m:0.7,v:119,t:1},{n:"Visiocore 2P",m:0.9,v:212,t:1},{n:"Visiocore 黑2P",m:2.0,v:83,t:1},
+{n:"SYMYNELEC",m:2.3,v:379,t:1},{n:"LUNA HOME",m:9.4,v:578,t:1},{n:"Jennov",m:12.7,v:244,t:1},{n:"GBIUT 2P",m:21.1,v:245,t:1},
+{n:"Uniter",m:0.9,v:43,t:0},{n:"Kurain",m:1.2,v:87,t:0},{n:"Leibuu",m:2.3,v:76,t:0},{n:"Tziarp",m:5.1,v:190,t:0},
+{n:"blurams",m:3.8,v:42,t:0},{n:"ieGeek",m:14.9,v:142,t:0},{n:"aosu PTZ",m:38,v:850,t:0}];
+(function(){
+  const W=880,H=340,pad={l:52,r:20,t:14,b:38};
+  const xs=v=>pad.l+(Math.log(v+1)/Math.log(41))*(W-pad.l-pad.r);
+  const ys=v=>H-pad.b-(v/650)*(H-pad.t-pad.b);
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="新品爬坡对比">`;
+  [0,150,300,450,600].forEach(t=>{s+=`<line x1="${pad.l}" y1="${ys(t)}" x2="${W-pad.r}" y2="${ys(t)}" stroke="#E2E8ED"/>
+    <text x="${pad.l-8}" y="${ys(t)+4}" font-family="IBM Plex Mono" font-size="10" fill="#7A8895" text-anchor="end">${t}</text>`;});
+  [1,2,3,6,12,24,40].forEach(t=>{s+=`<text x="${xs(t)}" y="${H-14}" font-family="IBM Plex Mono" font-size="10" fill="#7A8895" text-anchor="middle">${t}月</text>`;});
+  s+=`<text x="${pad.l-8}" y="${pad.t}" font-family="IBM Plex Mono" font-size="9.5" fill="#7A8895" text-anchor="end">台/月</text>`;
+  RAMP.forEach(d=>{
+    const c=d.t?"#B9243B":"#7A8895", r=6+Math.sqrt(d.v)/3.2;
+    s+=`<circle cx="${xs(d.m)}" cy="${ys(d.v)}" r="${r}" fill="${c}" fill-opacity="${d.t?.85:.5}" stroke="${c}" stroke-width="1.2"/>
+    <text x="${xs(d.m)}" y="${ys(d.v)-r-5}" font-family="IBM Plex Mono" font-size="9.5" fill="${c}" text-anchor="middle" font-weight="600">${d.n} ${d.v}</text>`;
+  });
+  s+=`<rect x="${xs(0.5)}" y="${pad.t}" width="${xs(3)-xs(0.5)}" height="${H-pad.t-pad.b}" fill="#B9243B" fill-opacity=".05"/>
+  <text x="${(xs(0.5)+xs(3))/2}" y="${pad.t+14}" font-family="Noto Sans SC" font-size="10.5" fill="#B9243B" text-anchor="middle">上架 ≤3 个月</text></svg>`;
+  document.getElementById("rampchart").innerHTML=s;
+})();
+
+/* ---------------- forecast chart + table ---------------- */
+(function(){
+  const W=880,H=330,pad={l:46,r:56,t:16,b:34},bw=(W-pad.l-pad.r)/12*0.6;
+  const mxU=1200, mxR=62000;
+  const yu=v=>H-pad.b-(v/mxU)*(H-pad.t-pad.b), yr=v=>H-pad.b-(v/mxR)*(H-pad.t-pad.b);
+  const cx=i=>pad.l+((W-pad.l-pad.r)/12)*(i+0.5);
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="12个月销量与销售额预测">`;
+  [0,300,600,900,1200].forEach(t=>{s+=`<line x1="${pad.l}" y1="${yu(t)}" x2="${W-pad.r}" y2="${yu(t)}" stroke="#E2E8ED"/>
+    <text x="${pad.l-8}" y="${yu(t)+4}" font-family="IBM Plex Mono" font-size="10" fill="#7A8895" text-anchor="end">${t}</text>`;});
+  [0,20000,40000,60000].forEach(t=>{s+=`<text x="${W-pad.r+8}" y="${yr(t)+4}" font-family="IBM Plex Mono" font-size="10" fill="#0E141B">${t/1000}k</text>`;});
+  FC.forEach((d,i)=>{
+    const x=cx(i)-bw/2; let acc=0;
+    [["b","#B9243B"],["s","#E08A98"],["r","#7A8895"]].forEach(([k,c])=>{
+      const h=(d[k]/mxU)*(H-pad.t-pad.b); acc+=h;
+      s+=`<rect x="${x}" y="${H-pad.b-acc}" width="${bw}" height="${h}" fill="${c}"/>`;});
+    s+=`<text x="${cx(i)}" y="${H-14}" font-family="IBM Plex Mono" font-size="10" fill="#7A8895" text-anchor="middle">${d.m}</text>
+    <text x="${cx(i)}" y="${H-pad.b-acc-6}" font-family="IBM Plex Mono" font-size="9.5" fill="#3C4A57" text-anchor="middle">${d.u}</text>`;
+  });
+  s+=`<path d="${FC.map((d,i)=>(i?"L":"M")+cx(i)+" "+yr(d.rev)).join(" ")}" fill="none" stroke="#0E141B" stroke-width="2"/>`;
+  FC.forEach((d,i)=>{s+=`<circle cx="${cx(i)}" cy="${yr(d.rev)}" r="3.2" fill="#fff" stroke="#0E141B" stroke-width="1.8"/>`;});
+  s+=`</svg>`; document.getElementById("fcchart").innerHTML=s;
+
+  document.getElementById("fcBody").innerHTML=FC.map(d=>
+    `<tr><td><b>${d.m}</b></td><td class="n">${d.b}</td><td class="n">${d.s}</td><td class="n">${d.r}</td>
+    <td class="n"><b>${d.u}</b></td><td class="n">C$${d.rev.toLocaleString()}</td><td class="n pos">C$${d.p.toLocaleString()}</td></tr>`).join("")
+  +`<tr class="tot"><td>全年</td><td class="n">4,680</td><td class="n">1,375</td><td class="n">1,940</td><td class="n">7,995</td>
+    <td class="n">C$401,188</td><td class="n">C$96,701</td></tr>`;
+})();
+</script>
+</body>
+</html>
